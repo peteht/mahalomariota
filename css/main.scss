@@ -1,0 +1,2342 @@
+@import "bourbon/bourbon";
+@import "swiper";
+
+.section_title img {
+	@include animation-name(grow);
+    @include animation-duration(30s);
+    @include animation-fill-mode(both);
+    @include animation-iteration-count(infinite);
+    @include transition-timing-function(linear);
+	@include animation-direction(alternate);
+    @include transform-origin(center center);
+}
+
+
+@include keyframes(grow) {
+  from {
+    @include transform(scale(1));
+  }
+  to {
+    @include transform(scale(1.1));
+  }
+}
+
+#down-arrow-holder {
+    @include animation(arrowhint 10s infinite);
+}
+
+@include keyframes (arrowhint) {
+    0%   { bottom: 60px;  }
+    90%  { bottom: 60px;  }
+    92%  { bottom: 50px; }
+    94%  { bottom: 60px;  }
+    96%  { bottom: 50px; }
+    98%  { bottom: 60px;  }
+    100% { bottom: 60px;  }
+}
+@mixin clip-path($clip) {
+	-webkit-clip-path: $clip;
+	-moz-clip-path: $clip;
+	-ms-clip-path: $clip;
+	clip-path: $clip;
+}
+$phone-max: 480px;
+$tablet-min: 481px;
+$tablet-max: 767px;
+$screen-min: 768px;
+$screen-max: 1199px;
+$break-hd-min: 1200px;
+$header-height: 62px;
+$header-height-mobile: 62px;
+$almost-white: #fbfbfb;
+$oregreen: #c4d237;
+$oregreen-faded: #adb934;
+$light-gray: #b9b9b9;
+$med-gray: #a6a6a6;
+$med-med-gray: #a0a0a0;
+$med-light-gray: #878787;
+$dark-gray: #3d3d3d;
+$med-dark-gray: #969696;
+$line-gray: #525252;
+
+
+@mixin opacity($opacity) {
+	opacity: $opacity;
+	$opacity-ie: $opacity * 100;
+	filter: alpha(opacity=$opacity-ie); //IE8
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=$opacity-ie)";
+}
+@mixin minion($size: inherit, $color: inherit, $weight: regular, $style: normal)
+{
+	font-family: "minion-pro", serif;
+	@if $weight == medium {
+		font-weight: 500;
+	}
+	@else if $weight == bold {
+		font-weight: 700;
+	}
+	@else {
+		font-weight: 400;
+	}
+
+	font-style: $style;
+	font-size:$size;
+	color:$color;
+
+}
+@mixin univers($size: inherit, $color: inherit, $style: condensed, $weight: regular)
+{
+
+	@if $style == ultraCondensed {
+
+		@if $weight == thin {
+			font-family: "UniversLT-ThinUltraCondensed", sans-serif;
+		}
+		@else {
+			font-family: "UniversLTPro-UltraCn", sans-serif;
+		}
+	}
+	@else {
+		font-family: "UniversLTPro-Condensed", sans-serif;
+	}
+
+	font-size:$size;
+	color:$color;
+
+}
+
+@mixin font-smoothing($value: on) {
+	@if $value == on {
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+	@else {
+		-webkit-font-smoothing: subpixel-antialiased;
+		-moz-osx-font-smoothing: auto;
+	}
+}
+@mixin fontello() {
+	font-family: "fontello";
+	font-style: normal;
+	font-weight: normal;
+	speak: none;
+	text-decoration: inherit;
+	// For safety - reset parent styles, that can break glyph codes
+	font-variant: normal;
+	text-transform: none;
+}
+@mixin bg($src, $size: cover) {
+	background: no-repeat center center url("../images/" + $src);
+
+	@if $size == fullWidth {
+		background-size: 100% auto;
+		background-position: center top;
+	}
+	@else {
+		background-size:cover;
+	}
+}
+@mixin bodyCopy () {
+	@include minion(17px, $med-gray, medium);
+	line-height: 40px;
+	@include device(phone) {
+		line-height: 150%;
+	}
+	@include font-smoothing;
+}
+
+
+@mixin device($device) {
+	@if $device == phone {
+		@media (max-width: 959px) { @content; }
+	}
+	@else if $device == tablet {
+		@media (min-width: 768px) and (max-width: 959px) { @content; }
+	}
+	@if $device == notphone {
+		@media (min-width: 960px) { @content; }
+	}
+}
+
+@mixin clearfix {
+    &:after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+}
+[class^="icon-"]:before, [class*=" icon-"]:before {
+	font-family: "fontello";
+	font-style: normal;
+	font-weight: normal;
+	speak: none;
+	display: inline-block;
+	text-decoration: inherit;
+	width: 1em;
+	text-align: center;
+	/* For safety - reset parent styles, that can break glyph codes*/
+	font-variant: normal;
+	text-transform: none;
+}
+h1, h2, h3 {
+	text-transform: uppercase;
+	font-weight: 700;
+	@include font-smoothing;
+}
+hr {
+	@include size(60px 2px);
+	background: #fff;
+	border:none;
+	border-bottom:1px solid #d4d4d3;
+
+	&.lefty {
+		margin-left:0;
+		margin-right:0;
+	}
+}
+.clear_both {
+	clear: both;
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+	body {
+		> header {
+			nav {
+				> a {
+					&.oh {
+						background-image: url(/images/oh@2x.png);
+					}
+				}
+			}
+		}
+	}
+}
+body {
+	background: #242424;
+
+	@include device(notphone)
+	{
+
+		> header {
+			height:$header-height;
+			width:100%;
+			position: fixed;
+			top:0;
+			left:0;
+			background: center top url(../images/nav-bg-dark.jpg);
+			overflow: hidden;
+			z-index:10;
+			text-align:center;
+
+			nav {
+				min-width:960px;
+				height:$header-height;
+
+				#accent {
+					@include position(absolute, 60px null null 50%);
+					@include size(0px 2px);
+					background:$oregreen;
+					@include transition(0.4s);
+
+					@include device(phone) {
+						display: none;
+					}
+				}
+
+				@include device(phone) {
+					min-width: 0;
+				}
+
+				a {
+					font-size:27px;
+					@include univers(27px, $med-med-gray, ultraCondensed, thin);
+					text-transform: uppercase;
+					height:$header-height;
+					padding-right:5px;
+					letter-spacing: 0.04em;
+					
+					&#nav_home {
+						text-indent:-54321em;
+					}
+
+					&#nav_share {
+						// // @include clip-path(polygon(0 0, 0 100%, 100% 50%, 0 100%));
+						// // -webkit-clip-path: polygon(0px 100px, 100px 62px, 62px 0px);
+						// // -webkit-clip-path: polygon(0px 20px, 50px 50px, 75px 25px);
+						// // -webkit-clip-path: polygon(0px 295px, 295px 295px, 295px 0px); 
+						// position: absolute;
+						// height:62px;
+						// width:200px;
+						// right:0;
+						// top:0;
+
+						// background:#f00;
+					}
+				}
+				> a {
+					width:100px;
+					display: inline-block;	
+					line-height: $header-height;
+					position: relative;
+
+					&:hover {
+						color:$oregreen;
+
+						i {
+							color: $oregreen;
+						}
+					}
+
+					i {
+						font-size: 17px;
+						position:relative;
+						top:-4px;
+						margin-left:3px;
+					}
+
+					&.oh {
+						background-image: url(../images/oh.png);
+						background-repeat: no-repeat;
+						background-size:500% 500%;
+						@include size(100px 60px);
+						display:inline-block;
+						text-indent:-54321em;
+						@include transition(0s);
+						top:5px;
+					}
+				}
+
+
+				ol {
+					display: inline-block;
+					counter-reset:li;
+					// text-align: center;
+					background-image: url(../images/nav-bg.jpg);
+					height:$header-height;
+
+
+					li {
+						display: inline-block;
+						height:$header-height;
+						text-align: center;
+						margin: 0 7px;
+						line-height: 70px;
+
+						&:last-child {
+							margin-right:17px;
+						}
+
+						a {
+							display: inline-block;
+							width:100%;
+							height:$header-height;
+							position:relative;
+
+							&:before {
+								content: counter(li); /* Use the counter as content */
+			    				counter-increment:li;
+			    				@include minion(20px, #444, regular, italic);
+			    				@include position(relative, -13px null null null);
+			    				line-height: 1;
+							}
+							&:hover {
+								color:$oregreen;
+							}
+						}
+
+						&.active {
+							a {
+								color:$oregreen;
+							}	
+						}
+					}
+				}
+				#nav_trigger {
+					display: none;
+				}
+			}
+		}
+	}
+	@include device(phone) {
+		> header {
+			height:62px;
+			background: left top repeat-x url(../images/nav-bg.jpg);
+			overflow: auto;
+			position: fixed;
+			width:100%;
+			z-index:5;
+
+			&.open {
+				height:100%;
+				background-color:rgba(0, 0, 0, 0.9);
+			}
+
+			nav {
+
+				a {
+					@include univers(9vh, $med-med-gray, ultraCondensed, thin);
+					font-size:24px;
+					text-transform: uppercase;
+					padding: 15px 0 5px 5px;
+					padding-right:5px;
+					letter-spacing: 0.04em; 
+				}
+
+				#nav_share {
+					display: none;
+				}
+
+				#nav_trigger {
+					display: block;
+					@include size(62px);
+					@include position(absolute, 0 2vw null auto);
+					background: no-repeat center 21px url(../images/mobile-nav-trigger.png);
+					background-size: 28px auto;
+					text-indent: -54321em;
+					&.open {
+						background-position:center -84px;
+					}
+				}
+				#nav_home {
+					@include size(62px);
+					@include position(absolute, 0 0 null 2vw);
+					background: no-repeat center center url(../images/logo-top-mobile.png);
+					background-size: 28px 22px;
+					text-indent: -54321em;
+				}
+
+				ol {
+					@include position(absolute, 62px null null -54321em);
+					width: 100%;
+					opacity:0;
+					@include transition(opacity 0.5s);
+					counter-reset:li;
+
+					&.open {
+						opacity: 1;
+						left:0;
+					}
+
+					li {
+						a {
+							text-indent: 25px;
+							display: inline-block;
+							height:8vh;
+							height:auto;
+							@include transition(0.5s);
+
+							&:before {
+								content: counter(li); /* Use the counter as content */
+			    				counter-increment:li;
+			    				@include minion(5vh, #444, regular, italic);
+			    				font-size: 18px;
+			    				@include position(relative, -20px null null null);
+			    				line-height: 1;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+#mahalo {
+	padding-top:$header-height;
+	@include device(phone) {
+		padding-top: $header-height-mobile;
+		width:100%;
+	}
+
+	.on_view_fade {
+		@include transition(1s);
+		opacity: 0;
+
+		@include device(phone) {
+			opacity: 1;
+		}
+
+	}
+
+	> article {
+		position: relative;
+	}
+	p {
+		color: $med-gray;
+	}	
+	.section_label {
+		@include position(absolute, 170px null null 12.5%);
+		width:17%;
+						// @include clip-path(polygon(0 0, 0 100%, 100% 0));
+						// background:#fff;
+
+		@include device(phone)
+		{
+			position: static;
+			width:auto;
+			padding-left:5%;
+			padding-right:5%;
+		}
+
+		h1 {
+			@include univers(44px, $dark-gray, ultraCondensed, thin);
+			text-transform: uppercase;
+
+			@include device(notphone) {
+				span {
+					display: block;
+					font-size:180px;
+				}
+			}
+		}
+		p {
+			@include minion(23px, $med-gray, regular, italic);
+			line-height: 53px;
+			@include font-smoothing;
+
+			@include device(phone) {
+				line-height: 140%;
+			}
+		}
+	}
+	.green_heading {
+		@include univers(90px, $oregreen, ultraCondensed, thin);
+		@include font-smoothing(off);
+		font-weight: normal;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+	.section_title {
+		height:660px;
+		@include display(flex);
+		position: relative;
+		overflow: hidden;
+
+		@include device(phone) {
+			height: auto;
+			padding:20px 0;
+		}
+		> img {
+			position: absolute;
+			opacity:0;
+
+			@include device(phone) {
+				display: none;
+			}
+		}
+		> div {
+			position:relative;
+			margin:auto;
+            top: 80px;
+
+            @include device(phone) {
+            	top:0;
+            }
+
+			h1 {
+				@include minion(28px, $oregreen);
+				text-align: center;
+				text-transform: none;
+
+				strong {
+					@include univers(140px, #fff, ultraCondensed, thin);
+					text-transform: uppercase;
+					font-weight:700;
+					display: block;
+					@include font-smoothing;
+					letter-spacing: 0.04em;
+					margin-top:15px;
+
+					@include device(phone) {
+						font-size:20vw;
+					}
+				}
+			}
+		}
+		p {
+			@include position(absolute, null null 60px 0);
+			width:100%;
+			text-align:center;
+			@include univers(25px, #fff, ultraCondensed);
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			@include font-smoothing;
+
+			img {
+				display: block;
+				margin:10px auto 0 auto;
+			}
+
+			@include device(phone) {
+				@include opacity(0);
+			}
+		}
+
+	}
+	.narrative {
+		margin-left:40%;
+		width:46%;
+		min-width:550px;
+		max-width:670px;
+
+		@include device(phone) {
+			min-width:0;
+			margin:0;
+			width:auto;
+			max-width:auto;
+			padding:5%;
+		}
+
+		h2 {
+			@include univers(90px, $oregreen, ultraCondensed, thin);
+			font-weight: normal;
+			@include font-smoothing(off);
+			padding-bottom:20px;
+		}
+		> p {
+			padding-top:13px;
+			@include bodyCopy;
+			margin-bottom:10px;
+		}
+	}
+	.mini_narrative {
+		width:90%;
+		max-width:1150px;
+		min-width:1000px;
+		margin:80px auto 0 auto;
+		@include device(phone) {
+			min-width:0;
+		}
+
+
+		> div {
+			width:38%;
+			float: left;
+
+			&.wide {
+				width:100%;
+				float: none;
+			}
+
+			@include device(phone) {
+				width:auto;				
+			}
+
+			h2 {
+				margin-bottom:20px;
+				font-size:95px;
+			}
+			hr {
+				margin-left:5px;
+			}
+			p {
+				@include bodyCopy;
+				margin:15px 0;
+			}
+		}
+		section {
+			float: right;
+			width:58%;
+			max-width:670px;
+			margin-top: 97px;
+			position: relative;
+
+			@include device(phone) {
+				width:auto;
+				float: none;
+			}
+
+			.swiper-container {
+				width:100%;
+				overflow: hidden;
+
+				> .slide_prev, > .slide_next {
+					@include device(notphone) {
+						display: none;
+					}
+				}
+
+				.swiper-slide,
+				.swiper-wrapper {
+					width:100%;
+					background: center center no-repeat;
+					background-size: cover;
+				}
+				.swiper-slide {
+					position: relative;
+
+					img {
+						width:100%;
+						height:auto;
+					}
+				}
+				p {
+					height:52px;
+					width:100%;
+					text-align: right;
+					line-height:42px;
+					@include minion(17px, $med-gray, regular, italic);
+					@include font-smoothing;
+
+					@include device(phone) {
+						text-align: center;
+					}
+				}
+			}
+			> p {
+				position: relative;
+				top:-37px;
+				text-align:left;
+				z-index:1;
+				float: left;
+				background: #242424;
+
+				@include device(phone) {
+					display: none;
+				}
+
+				.swiper-pagination-switch {
+					width:13px;
+					height:13px;
+					display: inline-block;
+					background: #747474;
+					border-radius: 10px;
+					margin-left:2px;
+					cursor: pointer;
+					border: 3px solid #242424;
+				}
+				.swiper-active-switch {
+					background: $oregreen;
+				}
+			}
+			.slide_prev,
+			.slide_next {
+				background: no-repeat left -100px url(../images/taking-reigns-slider-prev-next.png);
+				@include size(50px);
+				@include position(absolute, 50% null null -7px);
+				z-index:1;
+				text-indent: -54321em;
+				text-align: left;
+				margin-top:-50px;
+
+				&:hover {
+					background-position: 0 -150px;
+				}
+			}
+			.slide_next {
+				background-position: 0 0;
+				@include position(absolute, 50% -7px null auto);
+
+				&:hover {
+					background-position: 0 -50px;
+				}
+			}
+
+			> .slide_prev, > .slide_next {
+
+				@include device(phone) {
+					display: none;
+				}
+
+			}
+		}
+	}
+
+	.watch_video {
+		width:90%;
+		margin:0 auto 90px auto;
+		max-width:1225px;
+		position:relative;
+
+
+		&:before{
+			content: "";
+			display: block;
+			padding-top: 52.5%; 	/* initial ratio of 1:1*/
+		}
+
+		> div {
+			position: absolute;
+			top: 0;
+			left: 0;
+			bottom: 0;
+			right: 0;
+			@include display(flex);
+			text-align: center;
+
+			> section {
+				margin:auto; 
+
+				h1 {
+					text-align: center;
+					@include univers(22px, $oregreen, ultraCondensed);
+					letter-spacing: 0.4em;
+					padding-bottom:15px;
+
+
+					@include device(phone) {
+						font-size:5vw;
+						padding:5px 0;
+
+					}
+				}
+				h2 {
+					@include univers(82px, #fff, ultraCondensed);
+					font-weight:400;
+
+					@include device(phone) {
+						font-size:11vw;
+					}
+				}
+				p {
+					@include minion(21px, #fff, regular, italic);
+					padding:10px 0 22px;
+					text-align: center;
+					@include font-smoothing;
+					@include device(phone) {
+						font-size:5vw;
+					}
+				}
+
+				a {
+					@include univers(22px, #fff, ultraCondensed);
+					text-align: center;
+					text-transform: uppercase;
+					display: inline-block;
+					margin-top:29px;
+
+					&:hover {
+						color:$oregreen;
+					}
+				}
+
+				@include device(phone) {
+					hr {
+						display: none;
+					}
+					a {
+						margin-top:25px;
+					}
+				}
+			}
+		}
+		iframe {
+			left: -54321em;
+			@include position(absolute, 0 null null -54321em);
+			opacity:0;
+			@include transition(opacity 1s);
+
+			&.showing {
+				opacity: 1;
+				left:0;
+			}
+
+		}
+	}
+	#pac12_player {
+		opacity: 0;
+		left:-54321em !important;
+		@include transition(opacity 1s);
+
+		&.showing {
+			left:0 !important;
+			opacity: 1;
+		}
+	}
+	.video_desc {
+		@include display(flex);
+		text-align: center;
+		@include size(90% 670px);
+		max-width:1225px;
+		margin:0 auto 90px auto;
+		position: relative; 
+
+		> div {
+			margin:auto; 
+			padding-top:90px;
+
+			h1 {
+				text-align: center;
+				@include univers(22px, $oregreen, ultraCondensed);
+				letter-spacing: 0.4em;
+				padding-bottom:15px;
+			}
+			h2 {
+				@include univers(82px, #fff, ultraCondensed);
+				font-weight:400;
+			}
+			p {
+				@include minion(21px, #fff, regular, italic);
+				padding:10px 0 22px;
+				text-align: center;
+				@include font-smoothing;
+			}
+			a {
+				@include univers(22px, #fff, ultraCondensed);
+				text-align: center;
+				text-transform: uppercase;
+				display: inline-block;
+				margin-top:29px;
+
+				&:hover {
+					color:$oregreen;
+				}
+			}
+		}
+	}
+	.defining_moment {
+
+		> div {
+			width:90%;
+			min-width:1000px;
+			max-width:1150px;
+			margin:0 auto;
+			padding:95px 0 40px 0;
+
+			@include device(phone) {
+				min-width:0;
+				padding-top: 0;
+				padding-bottom:0;
+			}
+			h1 {
+				word-spacing: 50px;
+				@include minion(27px, $light-gray, regular, italic);
+				float:right;
+				margin-right:15%;
+				position: relative;
+				top:32px;
+
+				@include device(phone) {
+					word-spacing: normal;
+					float: none;
+					position:static;
+					margin:0;
+					padding:10px 0;
+				}
+
+				@include device(notphone) {
+
+					&:after, &:before {
+						content: '--------------';
+						text-indent: -54321em;
+						@include size(450px 1px);
+						background:$line-gray;
+						@include position(absolute, -3px null null -115px);
+
+						@include device(phone) {
+							display: none;
+						}
+					}
+					&:before {
+						@include position(absolute, auto -115px -3px auto);
+
+						@include device(phone) {
+							display: none;
+						}
+					}
+					span {
+						position: absolute;
+						left:50%;
+						margin-left:-18px;
+						top:-9px;
+						word-spacing: 0;
+						@include size(45px);
+						background: no-repeat 0 0 url(../images/defining-moment-bg.png);
+						font-size:24px;
+						font-weight:600;
+						text-align: center;
+						line-height: 45px;
+						z-index:9;
+
+						@include device(phone) {
+							display: none;
+						}
+					}
+				}
+			}
+
+			h2 {
+				margin-bottom:20px;
+				font-size:95px;
+				margin-left:5%;
+				position: relative;
+
+				@include device(phone) {
+					margin-left: 0;
+				}
+			}
+			hr {
+				margin-left:5.5%;
+			}
+			p {
+				@include bodyCopy;
+				width:34%;
+				margin:15px 0 15px 5%;
+
+				@include device(phone) {
+					width: 100%;
+					margin-left: 0;
+				}
+			}
+		}
+	}
+	.narrative {
+		blockquote {
+			position: relative;
+			@include size(960px 343px);
+			position:relative;
+			left:-405px;
+
+			@include device(phone) {
+				@include size(100% auto);
+				left:0;
+				background: none !important;
+			}
+			&:before {
+				content: "\201c";
+				@include position(absolute, 40px null null 683px);
+				@include minion(30px, $light-gray, bold);
+
+				@include device(phone) {
+					display: none;
+				}
+			}
+			&:after {
+				content: "\25A1";
+				text-indent: -54321em;
+				@include position(absolute, 32px null null 674px);
+				@include size(31px);
+				border:1px solid $oregreen;
+				@include transform(rotate(45deg));
+
+				@include device(phone) {
+					display: none;
+				}
+			}
+
+			p {
+				padding:126px 0 0 400px;
+				@include univers(45px, $med-gray, ultraCondensed, thin);
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+
+				@include device(phone) {
+					padding:20px 0;
+				}
+
+				br {
+					@include device(phone) {
+						display: none
+					}
+				}
+			}
+			cite {
+				padding:50px 0 0 400px;
+				@include minion(22px, #888, regular, italic);
+				display: block;
+				position: relative;
+
+				@include device(phone) {
+					padding: 20px;
+				}
+
+				&:before {
+					content: '--------------';
+					text-indent: -54321em;
+					@include size(617px 1px);
+					background: $oregreen;
+					@include position(absolute, 25px null null 170px);
+					
+					@include device(phone) {
+						display: none;
+					}
+				}
+			}
+		}
+	}
+	.stats_summary {
+		width:90%;
+		max-width: 1125px;
+		margin:30px auto 0 auto;
+
+		h3 {
+			@include minion(30px, $med-gray, regular, italic);
+			text-transform: none;
+			line-height: 53px;
+
+			@include device(phone) {
+				line-height: 1;
+				font-size: 7vw;
+			}
+			br {
+				@include device(phone) {
+					display: none;
+				}
+			}
+		}
+
+		div {
+			width:100%;
+
+			h4 {
+				text-align: right;
+				width:30%;
+				margin-right:4%; 
+				float: left;
+				@include univers(44px, $dark-gray, ultraCondensed, thin);
+				text-transform: uppercase;
+				border-bottom:1px solid $oregreen;
+				padding-bottom: 18px;
+				margin-bottom: 95px;
+
+				@include device(phone) {
+					float:none;
+					width:auto;
+					margin-bottom:25px;
+				}
+			}
+			p {
+				width:22%;
+				padding-left:5%;
+				float: left;
+				@include univers(26px, $med-light-gray, ultraCondensed, thin);
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+
+				@include device(phone) {
+					width: auto !important;
+					float: none;
+				}
+
+				strong {
+					display: block;
+					@include univers(60px, $oregreen, ultraCondensed);
+					margin-bottom:10px;
+					font-weight: 400;
+					letter-spacing: 0.04em;
+
+					@include device(phone) {}
+
+				}
+			}
+            p.gpa {
+                padding-left: 8%;
+            }
+            p.mentions {
+                padding-left: 4%;
+            }
+		}	
+	}
+	.game_by_game {
+		max-height:918px;
+
+		@include device(phone) {
+			display: none;
+		}
+
+		> div {
+			width:90%;
+			margin:0 auto;
+			position:relative;
+			min-width:880px;
+			max-width:1180px;
+
+			@include device(phone) {
+				min-width:0;
+			}
+
+			.show_gallery {
+				clear:both;
+				@include position(absolute, null 0 0 null);
+				@include univers(23px, #888, ultraCondensed);
+				@include font-smoothing;
+				text-transform:uppercase;
+
+				&:hover {
+					color:$oregreen;
+				}
+				img {
+					margin-left:25px;
+				}
+			}
+			h1 {
+				@include minion(56px, $oregreen-faded, regular, italic);
+				padding:80px 0 0 70px;
+				text-indent: -70px;
+				position:relative;
+				z-index:2;
+
+				small {
+					@include univers(25px, $med-med-gray, ultraCondensed);
+					font-style: normal;
+					@include position(relative, -20px null null -10px);
+				}
+			}
+			h2 {
+				@include univers(185px, #212121, ultraCondensed, thin);
+				letter-spacing: 0.04em;
+				@include position(absolute, 70px null null 170px);
+				z-index:1;
+
+				&:before, &:after {
+					content: '--------------';
+					text-indent: -54321em;
+					@include size(209px 1px);
+					background: $line-gray;
+					@include position(absolute, 64px null null -138px);
+					z-index:-1;
+				}
+				&:after {
+					width:245px;
+					top:98px;
+				}
+			}
+
+			> section {
+				margin-top:70px;
+				height:432px;
+
+				.swiper-wrapper, .swiper-slide {
+					width:100%;
+					height:432px;
+				}
+
+				.swiper-slide {
+				    opacity: 0;
+				    @include transition(opacity 1s);
+				}
+				.swiper-slide-active {
+				    opacity: 1;
+					
+				}
+				.swiper-slide-visible {
+				    opacity: 1;
+				}
+				h3 {
+					@include univers(12px, $oregreen);
+					letter-spacing: 0.08em;
+				}
+				.score {
+					width:42%;
+					float: left;
+					height:410px;
+					position:relative;
+					border-right:1px solid $dark-gray;
+
+					span {
+						@include position(absolute, 130px null null 130px);
+						@include univers(50px, $med-dark-gray, ultraCondensed, thin);
+						text-transform: uppercase;
+						text-shadow: 0px 1px 1px #000;
+						letter-spacing: 0.04em;
+					}
+
+					div {
+						float:left;
+
+						& + div {
+							margin-left: 115px;
+						}
+
+						dl {
+							@include univers(50px, #fff, ultraCondensed, thin);
+							text-transform: uppercase;
+							letter-spacing: 0.04em;
+							margin:15px 0 0 0;
+
+							dd {
+								font-size:180px;
+								color:$oregreen;
+								margin:0;
+							}
+						}
+					}
+					p {
+						clear: both;
+						@include minion(17px, $med-gray, regular, italic);
+						width:90%;
+						@include font-smoothing;
+					}
+					.prev_week, .next_week {
+						@include univers(23px, #888, ultraCondensed);
+						@include position(absolute, null auto 0 0);
+						@include font-smoothing;
+						text-transform:uppercase;
+
+						&:hover {
+							color:$oregreen
+						}
+
+					}
+					.prev_week {
+						&:before {
+							content: url(../images/arrow-left-sm-green.png);
+							padding:0 10px 0 0;
+							position:relative;
+							top:-2px;
+						}
+					}
+					.next_week {
+						left:auto;
+						right:100px;
+
+						&:after {
+							content: url(../images/arrow-right-sm-green.png);
+							position:relative;
+							top:-2px;
+							padding:0 0 0 10px;
+						}
+					}
+				}
+				.details {
+					max-width: 58%;
+					float: right;
+					height:410px;
+					position:relative;
+
+					div {
+						float:left;
+						padding-top: 10px;
+
+						& + div {
+							padding-left:30px;
+
+							& + div {
+								padding-left:70px;
+							}
+						}
+
+						dl {
+							@include univers(35px, $med-dark-gray, ultraCondensed, thin);
+							text-transform: uppercase;
+							margin:20px 0 0 0;
+							letter-spacing: 0.04em;
+
+							dt {
+								position: relative;
+								top:87px;
+
+							}
+							dd {
+								font-size:86px;
+								color:$oregreen;
+								margin:0;
+								position: relative;
+								top:-30px;
+								margin-bottom:40px;
+							}
+						}
+					}
+				}
+			}
+		}
+	} 
+
+	.relative_grower { 
+    	width: 100%; /* pick whatever width you want */
+
+    	.relative_pusher {
+		    width: 100%;
+		    padding-top: 51%; /* defines aspect ratio */
+		    position: relative;
+			
+			.relative_content {
+			    position: absolute;
+			    top: 0;
+			    left: 0;
+			    right: 0;
+			    bottom: 0;
+			}
+		}
+	}
+	#introduction {
+		position:relative;
+
+		@include device(phone) {
+			@include bg("hero-introduction.jpg");
+		}
+			
+		video {
+			width:100%;
+			height:auto;
+
+			@include device(phone) {
+				display: none;
+			}
+		}
+		div {
+			@include position(absolute, null 0 null 0);
+			width:100%;
+
+			@include device(phone) {
+				position:relative;
+			}
+
+			h1 {
+				@include univers(145px, $almost-white, ultraCondensed, thin);
+				text-transform: uppercase;
+				text-align:center;
+				@include font-smoothing;
+				letter-spacing:0.08em;
+				font-weight: 700;
+				text-align:center;
+
+				@include device(phone) {
+					font-size:18vw;
+					padding:30% 0 0 0;
+				}
+			}
+			h2 {
+				@include minion(28px, $oregreen);
+				text-transform: none;
+				text-align:center;
+
+				@include device(phone) {
+					font-size:7vw;
+					padding:15px 0 22px 0;
+				}
+			}
+
+			@include device(phone) {
+				position:relative;
+				bottom: auto;
+			}
+
+	        p {
+				width:100%;
+				text-align:center;
+				@include univers(25px, #fff, ultraCondensed);
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				@include font-smoothing;
+                position: absolute;
+                top: 220px;
+
+                @include device(phone) {
+                	display: none;
+                }
+
+				img {
+					display: block;
+					margin:10px auto 0 auto;
+				}
+			}
+		}
+	}
+	#a_star_in_the_making {
+		@include device(phone) {
+			@include bg("hero-a-star-in-the-making.jpg");
+		}
+	}
+	#sec_one {
+		padding:465px 0 115px 0;
+		@include bg("bg-humble-to-heisman.jpg", fullWidth);	
+
+		@include device(phone) {
+			padding:10% 0;
+		}
+		.section_label {
+			top:170px;
+		}
+	}
+	#awards_and_honors {
+		background: no-repeat center 440px url(../images/bg-uo-wings-full.jpg);
+
+		#highlight_reel {
+			// @include bg("2014_Pac12.jpg");
+			@include bg("Heisman.jpg");
+		}
+		#the_honors {
+			max-width:1125px;
+			min-width:980px;
+			@include size(85% auto);
+			margin:0 auto;
+
+			@include device(phone) {
+				min-width:0;
+			}
+			h1 {
+				margin-bottom:20px;
+			}
+
+			p {
+				@include bodyCopy;
+				margin-top:20px;
+				width:75%;
+
+				@include device(phone) {
+					width:100%;
+				}
+			}
+
+			#list_of_honors {
+				height:265px;
+				margin-top:50px;
+
+				@include device(phone) {
+					height:auto;
+				}
+
+				li {
+					float: left;
+					padding:110px 115px 0 0;
+					background: no-repeat left 5px;
+					@include univers(35px, $med-dark-gray, ultraCondensed, thin);
+					@include font-smoothing(off);
+					font-weight: normal;
+					text-transform: uppercase;
+					letter-spacing: 0.04em;
+
+					@include device(phone) {
+						padding:0 0 30px 50px;
+						float: none;
+						background-size: 30px auto;
+					}						
+
+					&:last-child {
+						padding-right:0;
+					}
+
+					@include device(notphone) {
+						strong {
+							@include univers(82px, $oregreen, ultraCondensed, thin);
+							display: block;
+						}
+					}
+					@include device(phone) {
+						color:$oregreen;
+					}
+				}
+
+				#honors_ncaa {
+					background-image: url(../images/honors-ncaa.png);
+					background-position: left -1px;
+					@include device(phone) {
+						background-position: left 2px;
+					}	
+
+				}
+				#honors_oregon {
+					background-image: url(../images/honors-oregon.png);
+				}
+				#honors_gpa {
+					background-image: url(../images/honors-gpa.png);
+					@include device(notphone) {
+						background-size: 89px auto;
+					}
+					padding-right:135px;
+					@include device(phone) {
+						padding-right:0;
+					}			
+				}
+				#honors_field {
+					@include device(notphone) {
+						background-size: 83px auto;
+					}
+					background-image: url(../images/honors-field.png);
+				}
+			}
+			#more_honors {
+				height:auto;
+				margin-top:-100px;
+                @include clearfix;
+                padding-bottom: 10%;
+
+                @include device(phone) {
+                	width:100%;
+                }
+
+                div.left-column {
+                    float: left;
+                    width: 45%;
+
+                    @include device(phone) {
+                    	float: none;
+                    	width: auto;
+                    }
+                }
+                div.right-column {
+                    width: 45%;
+                    position: absolute;
+                    right: 9%;
+
+                    @include device(phone) {
+                    	float: none;
+                    	width: auto;
+                        position: relative;
+                        right: 0%;
+                    }
+                }
+
+                div.honor_block {
+					padding:110px 115px 0 0;
+					background: no-repeat top left;
+					@include minion(19px, $med-dark-gray, thin, italic);
+					@include font-smoothing(off);
+					font-weight: normal;
+					letter-spacing: 0.04em;
+                    line-height: 1.8em;
+                    display: inline-block;
+
+                    @include device(phone) {
+                    	padding: 20px 0;
+                    }
+					&:last-child {
+						padding-right:0;
+					}
+
+					span {
+						@include univers(82px, $oregreen, ultraCondensed, thin);
+						display: block;
+                        font-style: normal;
+					}
+				}
+			}
+			hr {
+				margin-left:0;
+
+				&.lefty {
+					margin-left:5px;
+				}
+			}
+			> a {
+				margin:25px 0 96px;
+				display: inline-block;
+				@include univers(23px, #888, ultraCondensed);
+				text-transform: uppercase;
+
+				&:hover {
+					color:$oregreen;
+				}
+				span {
+					display: inline-block;
+					width:15px;
+					background: no-repeat left center url(../images/arrow-right-sm-green.png);
+					text-indent: -54321em;
+					position: relative;
+					top: -3px;
+					margin-left: 9px;
+				}
+			}
+		}
+	}
+	#sec_two {
+		padding:465px 0 115px 0;
+		@include bg("bg-a-legend-begins.jpg", fullWidth);
+
+		@include device(phone) {
+			padding: 25px 0;
+		}
+		.narrative {
+
+			blockquote {
+				background: no-repeat left top url(../images/lamichael-james.png); 
+				
+				@include device(phone) {
+					background: none !important;
+				}
+
+				&:before {
+					left:584px;
+				}
+				&:after {
+					left: 575px;
+				}
+			}
+		}
+	}
+	#year_one {
+
+		@include device(phone) {
+			@include bg("hero-year-one.jpg");
+		}
+	}
+	#sec_three {
+		padding:465px 0 0 0;
+		@include bg("bg-first-game.jpg", fullWidth);
+
+		@include device(phone) {
+			padding: 25px 0;
+		}
+
+		#debut_game {
+			position: relative;
+			padding-top:75px;
+			
+			@include device(phone) {
+				padding-top:0;
+				padding:0 5%;
+			}
+
+			video {
+				width:100%;
+				height:auto;				
+
+				@include device(phone) {
+					display: none;
+				}
+			}
+
+			div {
+				width:340px;
+				@include position(absolute, null null 50px 5%);
+
+
+				@include device(phone) {
+					width:100%;
+					left:0;
+					position: static;
+				}
+				
+				h3 {
+					@include univers(60px, $oregreen, ultraCondensed, thin);
+					@include font-smoothing(off);
+					line-height:83px;
+					font-weight: normal; 
+					text-transform: uppercase;
+					letter-spacing: 0.04em;
+
+					@include device(phone) {
+						// display: none;
+						font-size:13vw;
+						line-height: 1;
+
+					}
+				}
+				p {
+					@include minion(22px, $med-gray, regular, italic);
+					line-height: 35px;
+					@include font-smoothing;
+
+					@include device(phone) {
+						// display: none;
+						@include bodyCopy;
+					}
+				}
+				time {
+					display: block;
+					@include univers(12px, $oregreen);
+					text-transform: uppercase;
+					padding-top:25px;
+
+					@include device(phone) {
+						// display: none;
+					}
+				}
+			}
+		}
+		#sec_3_continued {
+			padding-top:75px;
+			background: 0 0 no-repeat url(../images/bg-uo-wings-left.jpg);
+
+			@include device(phone) {
+				padding-top:0;
+			}
+
+			.mini_narrative {
+				> section {
+					padding-top:0;
+				}
+
+			}
+			#back_to_back_big_games {
+
+			}
+			#big_games_stats {
+				p {
+                    width: 19%;
+                }
+			}
+		}
+		#fiesta_bowl {
+			@include bg("bg-fiesta-bowl.jpg", fullWidth);
+
+		}
+		#video_fiesta_bowl {
+			@include bg("2012_FiestaBowl.jpg");
+		}
+	}
+	#season_2012 {
+		@include bg("bg-game-to-game-2012.jpg");
+		height:918px;
+	}
+	#mariotas_demeanor {
+		@include device(phone) {
+			@include bg("hero-demeanor.jpg");
+		}
+	}
+	#sec_four {
+		padding:420px 0 0 0;
+		@include bg("bg-cool-under-fire.jpg", fullWidth);
+
+		@include device(phone) {
+			padding:25px 0;
+		}
+
+		#champion_in_classroom {
+			> section {
+				padding-top:0;
+			}
+		}
+		.narrative {
+			blockquote {
+				margin-top:50px;
+				background: no-repeat left top url(../images/its-an-honor.png); 
+			}
+		}
+        #academic_stats {
+            padding-bottom: 6%;
+        }
+		#academic_stats h3 {
+			margin-bottom:40px;
+		}
+	}
+	#year_two { 
+		@include device(phone) {	
+			@include bg("hero-year-two.jpg"); 
+		}	
+			
+	}
+	#sec_five {
+		padding:320px 0 0 0;
+		@include bg("bg-with-honors.jpg", fullWidth);
+
+		@include device(phone) {
+			padding: 25px 0;
+		}
+
+		#coming_out_swinging {
+			> section {
+				margin-top:0;
+			}
+		}
+		#stats_weeks_4-9_2013 {
+            p {
+                width: 19%;
+            }
+		}
+		#injury_impact {
+			@include bg("bg-injury.jpg", fullWidth);
+
+			#injury_continued {
+				position: relative;
+				overflow:hidden;
+				min-height:800px;
+
+				@include device(phone) {		
+					.relative_pusher {
+						padding-top:0;
+					}
+					.relative_content {
+					    position: static;
+					}
+				}
+				video {
+					@include position(absolute, null null 0 0);
+					@include size(100% auto);
+
+					@include device(phone) {
+						display: none;
+					}
+				}
+
+				#injury_copy {
+					width:340px;
+					float: right;
+					margin-right:5%;
+					padding:50px 0;
+					position: relative;
+					z-index:1; 
+
+					
+
+					@include device(phone) {
+						width:100%;
+						width: 100%;
+						padding-left: 5%;
+						padding-right: 5%;
+						margin-right:0;
+						padding-top:10px;
+
+					}
+
+					h3 {
+						@include univers(60px, $oregreen, ultraCondensed, thin);
+						@include font-smoothing(off);
+						line-height:83px;
+						font-weight: normal; 
+						text-transform: uppercase;
+						letter-spacing: 0.04em;
+					}
+					p {
+						@include bodyCopy;
+
+						@include device(phone) {
+							margin-bottom: 20px;
+						}
+
+						em {
+							@include minion(22px, $med-gray, regular, italic);
+							line-height: 35px;
+							@include font-smoothing;
+						}
+					}
+					small {
+						display: block;
+						@include univers(12px, $oregreen);
+						text-transform: uppercase;
+						padding-top:25px;
+					}
+				}
+			}
+		} 
+		#getting_healthy {
+			@include bg("bg-healthy.jpg", fullWidth);
+		}
+		#video_alamo_bowl {
+			@include bg("203_AlamoBowl.jpg");
+		}
+		#the_decision {
+			@include bg("bg-decision.jpg", fullWidth);
+			padding-bottom:100px;
+
+			blockquote {
+				background: no-repeat left top url(../images/decision-to-stay.png); 
+
+				&:before {
+					left:564px;
+				}
+				&:after {
+					left: 556px;
+				}
+			}
+		}
+		#coming_out_swinging {
+			> section {
+				padding-top:0;
+			}
+		}
+	}
+	#season_2013 {
+		@include bg("bg-game-to-game-2013.jpg");
+		height:918px;
+	}
+	#becoming_a_champion {
+		@include device(phone) {
+			@include bg("hero-becoming-a-champion.jpg");
+		}
+	}
+	#sec_six {
+		@include bg("bg-recognizes-greatness.jpg", fullWidth);
+
+		@include device(phone) {
+			padding: 25px 0;
+		}
+
+		#greatness_recognizes_greatness {
+			padding: 465px 0 100px;
+
+			@include device(phone) {
+				padding:30px 5%;
+			}
+
+			blockquote {
+				background: no-repeat left top url(../images/harrington-quote.png);
+
+				&:before {
+					left:574px;
+				}
+				&:after {
+					left: 566px;
+				}
+			}
+		}
+	}
+	#year_two {
+//		@include bg("hero-year-two.jpg");
+	}
+	#year_three {
+		@include bg("hero-year-three.jpg");
+	}
+	#sec_seven {
+		padding:465px 0 0 0;
+		@include bg("bg-left-to-prove.jpg", fullWidth);
+
+		@include device(phone) {
+			padding:30px 0;
+		}
+
+		.section_label {
+			top:170px;
+		}
+
+		#coming_out_swinging {
+			> section {
+				padding-top:0;
+			}
+		}
+		#start_of_run {
+			position: relative;
+			min-height:600px;
+			position: relative;
+
+			video {
+				width:100%;
+				height:auto;
+
+				@include device(phone) {
+					display: none;
+				}
+			}
+
+			div {
+				width:340px;
+				@include position(absolute, 50% 5% null null);
+				margin-top:-270px;
+
+				@include device(phone) {
+					margin-top:0;
+					position: static;
+					width:100%;
+					padding:0 5%;
+				}
+				
+				h3 {
+					@include univers(60px, $oregreen, ultraCondensed, thin);
+					@include font-smoothing(off);
+					line-height:83px;
+					font-weight: normal; 
+					text-transform: uppercase;
+					letter-spacing: 0.04em;
+				}
+				p {
+					@include bodyCopy;
+
+					em {
+						@include minion(22px, $med-gray, regular, italic);
+						line-height: 35px;
+						@include font-smoothing;
+					}
+				}
+				small {
+					display: block;
+					@include univers(12px, $oregreen);
+					text-transform: uppercase;
+					padding-top:25px;
+				}
+			}
+		}
+		#heisman_moment {
+			@include bg("bg-heisman-moment.jpg", fullWidth);
+		}
+		#overcoming_obstacles {
+			padding-bottom:100px;
+		}
+		#leading_ducks {
+			@include bg("bg-leading-championship.jpg", fullWidth);
+
+			#video_pac_12_championship {
+				@include bg("pac-12-championship-thumb.jpg");
+			}
+		}
+	}
+	#season_2014 {
+		@include bg("bg-game-to-game-2014.jpg");
+		height:918px;
+	}
+	#cementing_legacy {
+		@include device(phone) {
+			@include bg("hero-legacy.jpg");
+		}
+	}
+	#sec_eight {
+		@include bg("bg-actualizing-greatness.jpg", fullWidth);
+		padding-top:415px;
+
+		@include device(phone) {
+			padding:30px 0;
+		}
+		
+		#actualizing_greatness {
+			padding-bottom:110px;
+		}
+		#whats_next {
+			@include bg("bg-whats-next.jpg", fullWidth);
+		}
+		#video_heisman_event {
+			margin-top: 155px;
+			@include bg("heisman-event-thumb.jpg");
+		}
+		#more_info {
+			min-width:980px;
+			padding-bottom:150px;
+
+			@include device(phone) {
+				min-width:0;
+			}
+
+			p {
+				
+				strong {
+					color: $dark-gray;
+				}
+				a {
+					color: $med-light-gray;
+
+					&:hover {
+						color:$oregreen;
+					}
+					img {
+						position:relative;
+						top:-3px;
+						display: inline-block;
+						margin-left:10px;
+					}
+				}
+			}
+		}
+		#legacy_stats {
+			> p {
+				padding-bottom: 20px;
+			}
+		}	
+	}
+	#gallery_wrapper {
+		position: fixed;
+		top:0;
+		left:0;
+		width:100%;
+		height:100%;
+		background: rgba(0,0,0,0.85);
+		z-index:10;
+		opacity: 1;
+		opacity: 0;
+		left:0;
+		left:-54321em;
+		@include transition(opacity 1s);
+		overflow:auto;
+
+		&.visible {
+			left:0;
+			opacity:1;
+		}
+
+		#gallery_season {
+			position: relative;
+			top:50%;
+			margin-top:-300px;
+			max-width:1200px;
+			margin:0 auto;
+			
+			.close_gallery {
+				@include position(absolute, 20px 0 null null);
+				z-index:2;
+			}
+
+			.galleryNavContainer{
+				position:absolute;
+				top:50%;
+				margin-top:-25px;
+				width:100%;
+			}
+			.slide_prev,
+			.slide_next {
+				background: no-repeat left -100px url(../images/taking-reigns-slider-prev-next.png);
+				@include size(50px);
+				@include position(absolute, 50% null null 0);
+				z-index:1;
+				text-indent: -54321em;
+				text-align: left;
+				margin:25px 0 0 -7px;
+				z-index:2;
+
+				&:hover {
+					background-position: 0 -150px; 
+				}
+
+
+
+			}
+			.slide_next {
+				@include position(absolute, 50% 0 null auto);
+				background-position: 0 0;			
+				margin:25px -7px 0 0;
+
+				&:hover {
+					background-position: 0 -50px;
+				}
+			}
+
+			.swiper-container {
+
+				.swiper-wrapper {
+					width:90%;
+					.swiper-slide {
+						width:100%;
+						position:relative;
+
+						p {
+							width:100%;
+							max-width: 1200px;
+							@include univers(50px, #d9d9d9, ultraCondensed, thin);
+							font-weight: 600;
+							padding-bottom:15px;
+							margin:0 auto;
+							text-transform: uppercase;
+						}
+						img {
+							width:100%;
+							max-width: 1200px;
+							height:auto;
+							display: block;
+							margin:0 auto;
+							@include transition(1s);
+							opacity: 0;
+						}
+
+						&.swiper-slide-active { 
+							img {
+								opacity:1;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+    section.view-link {
+        height: 500px;
+
+        @include device(phone) {
+        	height:auto;
+        }
+
+        img {
+            opacity: 1;
+            width: 100%;
+        }
+        .view-change-link {
+        	@include device(phone) {
+				width: 100%;
+				height: 100%;
+				left: 0;
+				top: 0;
+				vertical-align: bottom;
+        	}
+
+        	a {
+        		color:#a6a6a6;
+				
+				@include device(phone) {
+					left: 0;
+					top: 0;
+					width: 100%;
+					height: 100%;
+					position: absolute;
+				}
+
+        		&:hover {
+            		color: #c4d237;
+            	}
+            }
+        }
+        div {
+            top: 0;
+        }
+    }
+
+    #sharePanel{
+    	width: 100%;
+    	height: 100%;
+    	opacity: 1;
+    	background-color: rgba(0,0,0,1);
+    	position: absolute;
+    	top:0;
+    	left: 0;
+    	z-index: 3000;
+    	display: none;
+    }
+
+    #sharePanel.visible{
+    	width: 100%;
+    	height: 100%;
+    	opacity: 1;
+    	background-color: rgba(255,0,0,.5);
+    	position: absolute;
+    	top:0;
+    	left: 0;
+    	z-index: 3000;
+    	display: none; 
+    }
+}
+
+#share_wrapper {
+	position: fixed;
+	top:0;
+	left:0;
+	width:100%;
+	height:100%;
+	background: rgba(0,0,0,0.85);
+	z-index:10;
+	opacity: 0;
+	left:-54321em;
+	@include transition(opacity 1s); 
+
+	&.visible {
+		left:0;
+		opacity:1;
+	}
+
+	> div {
+		position: absolute;
+		top: 50%;
+		margin-top: -87px;
+		width: 100%;
+	}
+	h1 {
+		@include bodyCopy;
+		font-size:28px;
+		color:$oregreen;
+		text-transform: none;
+		text-align: center;
+		margin-bottom:20px;
+		position:relative;
+
+		img {
+			position: absolute;
+			left: 50%;
+			top: 11px;
+			margin-left: 191px;
+		}
+	}
+	ul {
+		text-align: center;
+		margin-top:30px;
+
+		li {
+			display: inline-block;
+			font-size: 40px;
+			line-height: 80px;
+			height:80px;
+			margin-left:40px;
+			border-right:1px solid #3d3d3d; 
+
+			&:last-child {
+				border-right:none;
+			}
+
+			a {
+				color:#888;
+				display: inline-block;
+				margin-right:40px;
+
+				&:hover {
+					color:$oregreen;
+				}
+			}
+
+
+
+
+		}
+	}
+}
+

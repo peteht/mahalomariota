@@ -1,0 +1,47 @@
+@charset "UTF-8";
+/* Fonts */
+  
+/* @import url("//hello.myfonts.net/count/2ccc84"); */
+
+  
+@font-face {font-family: 'UniversLTPro-Condensed';src: url('../fonts/2CCC84_0_0.eot');src: url('../fonts/2CCC84_0_0.eot?#iefix') format('embedded-opentype'),url('../fonts/2CCC84_0_0.woff2') format('woff2'),url('../fonts/2CCC84_0_0.woff') format('woff'),url('../fonts/2CCC84_0_0.ttf') format('truetype');}
+
+@font-face {font-family: 'UniversCom-47LightCond';src: url('../fonts/2CCC84_1_0.eot');src: url('../fonts/2CCC84_1_0.eot?#iefix') format('embedded-opentype'),url('../fonts/2CCC84_1_0.woff2') format('woff2'),url('../fonts/2CCC84_1_0.woff') format('woff'),url('../fonts/2CCC84_1_0.ttf') format('truetype');} 
+
+@font-face {font-family: 'UniversLTPro-UltraCn';src: url('../fonts/2CCC84_2_0.eot');src: url('../fonts/2CCC84_2_0.eot?#iefix') format('embedded-opentype'),url('../fonts/2CCC84_2_0.woff2') format('woff2'),url('../fonts/2CCC84_2_0.woff') format('woff'),url('../fonts/2CCC84_2_0.ttf') format('truetype');}
+
+/* @import  url("//hello.myfonts.net/count/28a642"); */
+    
+@font-face {font-family: 'UniversLT-ThinUltraCondensed';src: url('../fonts/28A642_2_0.eot');src: url('../fonts/28A642_2_0.eot?#iefix') format('embedded-opentype'),url('../fonts/28A642_2_0.woff') format('woff'),url('../fonts/28A642_2_0.ttf') format('truetype'),url('../fonts/28A642_2_0.svg#wf') format('svg');}
+
+@font-face {
+	font-family: 'fontello';
+	src: url('../fonts/fontello.eot?87847954');
+	src: url('../fonts/fontello.eot?87847954#iefix') format('embedded-opentype'),
+		url('../fonts/fontello.woff?87847954') format('woff'),
+		url('../fonts/fontello.ttf?87847954') format('truetype'),
+		url('../fonts/fontello.svg?87847954#fontello') format('svg');
+	font-weight: normal;
+	font-style: normal;
+}
+ 
+[class^="icon-"]:before, [class*=" icon-"]:before {
+	font-family: "fontello";
+	font-style: normal;
+	font-weight: normal;
+	speak: none;
+	display: inline-block;
+	text-decoration: inherit;
+	width: 1em;
+	text-align: center;
+	/* For safety - reset parent styles, that can break glyph codes*/
+	font-variant: normal;
+	text-transform: none;
+}
+ 
+.icon-share:before { content: '\e800'; } /* '' */
+.icon-facebook:before { content: '\e801'; } /* '' */
+.icon-twitter:before { content: '\e802'; } /* '' */
+.icon-gplus:before { content: '\e803'; } /* '' */
+.icon-close:before { content: '\e805'; } /* '' */
+.icon-email:before { content: '\e807'; } /* '' */

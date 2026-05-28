@@ -1,0 +1,34 @@
+/* TEAM */
+        Company: Super Top Secret
+        Contact: hello [at] wearetopsecret.com
+        Twitter: @wearetopsecret
+        Site: http://www.wearetopsecret.com
+
+        Interactive Creative Director: Aaron Sather
+        Twitter: @aaronsather
+        Location: Salt Lake City, Utah, USA
+
+        Development Director: Josh Batchelor
+        Twitter: @creativewebdev
+        Location: Salt Lake City, Utah, USA
+
+        Lead Designer: Andy Burdin
+        Twitter: @andyburdin
+        Location: Denver, Colorado, USA
+
+        Lead Developer: Pete Rugh
+        Twitter: @peterugh
+        Location: Salt Lake City, Utah, USA
+
+        Developer: Amy-Kate Andrews
+        Location: Salt Lake City, Utah, USA
+
+        Developer: Jesse Gomez
+        Location: Salt Lake City, Utah, USA
+
+        Writer: Ty Hayward
+        Location: Salt Lake City, Utah, USA
+
+        Writer: Jake Gunderson
+        Twitter: @jakegunderson
+        Location: Salt Lake City, Utah, USA

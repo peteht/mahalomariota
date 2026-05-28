@@ -1,0 +1,63 @@
+/*HTML5 Declarations*/
+/* line 6, /Users/amy-kate/Sites/mahalo-mariota/angular/app/css/reset.scss */
+article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section {
+  display: block; }
+
+/*Custom Reset*/
+/* line 11, /Users/amy-kate/Sites/mahalo-mariota/angular/app/css/reset.scss */
+*, *:before, *:after {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box; }
+
+/* line 15, /Users/amy-kate/Sites/mahalo-mariota/angular/app/css/reset.scss */
+html, body, div, span, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, code, em, img, q, s, small, strike, strong, sub, sup, tt, b, u, i, center, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td, article, aside, canvas, details, embed, figure, figcaption, footer, header, hgroup, menu, nav, output, ruby, section, summary, time, mark, audio, video {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  vertical-align: baseline; }
+
+/* line 21, /Users/amy-kate/Sites/mahalo-mariota/angular/app/css/reset.scss */
+blockquote, q {
+  quotes: none; }
+
+/* line 24, /Users/amy-kate/Sites/mahalo-mariota/angular/app/css/reset.scss */
+blockquote:before, blockquote:after, q:before, q:after {
+  content: '';
+  content: none; }
+
+/* line 28, /Users/amy-kate/Sites/mahalo-mariota/angular/app/css/reset.scss */
+table {
+  border-collapse: collapse;
+  border-spacing: 0; }
+
+/* line 32, /Users/amy-kate/Sites/mahalo-mariota/angular/app/css/reset.scss */
+body {
+  line-height: 1; }
+
+/* line 36, /Users/amy-kate/Sites/mahalo-mariota/angular/app/css/reset.scss */
+:focus, ::-moz-focus-inner {
+  border: 0;
+  outline-width: 0;
+  outline: 0;
+  -moz-appearance: none; }
+
+/* line 42, /Users/amy-kate/Sites/mahalo-mariota/angular/app/css/reset.scss */
+a {
+  text-decoration: none;
+  -webkit-transition: 0.4s;
+  -moz-transition: 0.4s;
+  transition: 0.4s;
+  cursor: pointer; }
+
+/* line 47, /Users/amy-kate/Sites/mahalo-mariota/angular/app/css/reset.scss */
+a:focus, a:hover, a:active {
+  text-decoration: none; }
+
+/* line 51, /Users/amy-kate/Sites/mahalo-mariota/angular/app/css/reset.scss */
+ul, ol, li {
+  list-style: none;
+  margin: 0;
+  padding: 0; }
+
+/*# sourceMappingURL=reset.css.map */
